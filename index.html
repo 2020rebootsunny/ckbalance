@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>씨케이 밸런스 파워 - 프리미엄 홍삼 솔루션</title>
+    <!-- React & ReactDOM CDN -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+        body { 
+            font-family: 'Noto Sans KR', sans-serif; 
+            -webkit-tap-highlight-color: transparent;
+            background-color: #f8fafc;
+        }
+        /* 모바일 터치 최적화 */
+        button:active { transform: scale(0.98); transition: 0.1s; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        
+        /* 애니메이션 */
+        .fade-in { animation: fadeIn 0.8s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* 이미지 보호 및 비율 유지 */
+        img { max-width: 100%; height: auto; display: block; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Lucide 아이콘 브라우저용 컴포넌트
+        const Icon = ({ name, size = 20, className = "" }) => {
+            useEffect(() => { if (window.lucide) window.lucide.createIcons(); }, [name]);
+            return <i data-lucide={name} style={{ width: size, height: size }} className={`inline-block ${className}`}></i>;
+        };
+
+        const PURCHASE_URL = "https://vcshop.gcoop.com/kr/nonMemberOrder?no=zdlnjGYV";
+
+        const App = () => {
+            const [scrollY, setScrollY] = useState(0);
+            const [openFaq, setOpenFaq] = useState(null);
+            const [infoTab, setInfoTab] = useState(null);
+
+            useEffect(() => {
+                const handleScroll = () => setScrollY(window.scrollY);
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            const handlePurchase = () => { window.open(PURCHASE_URL, '_blank'); };
+
+            const faqItems = [
+                { q: "사람마다 인삼 흡수율이 다른 이유는?", a: "장내 미생물의 효소 비 활성화로 인해 개인 체질에 따라 사포닌을 흡수하지 못하는 분들이 약 25%에 달합니다. 씨케이 밸런스는 MEBT 기술을 통해 미생물 없이도 즉시 흡수되는 최종 대사산물 CK로 만들었습니다." },
+                { q: "특이 사포닌(컴파운드 K)은 무엇인가요?", a: "일반 사포닌과 달리 입자가 미세하여 체내 흡수율이 월등히 높은 사포닌을 말합니다." },
+                { q: "항암 치료 시 섭취해도 될까요?", a: "항암 치료 기간에는 섭취하지 마십시오. 모든 기능성 제품은 함암 치료 중에 섭취하게 되면 개인 체질에 따라 문제가 될 수 있으므로 전문의와 상담이 필요합니다." },
+                { q: "몇 살부터 섭취 가능한가요?", a: "15세 이상 권장하며, 어린이는 성인 섭취량의 1/2을 추천드립니다." }
+            ];
+
+            return (
+                <div className="max-w-md mx-auto bg-white min-h-screen relative shadow-2xl">
+                    
+                    {/* Floating CTA (Mobile Bottom) */}
+                    <div className={`fixed bottom-0 left-0 right-0 z-50 p-4 max-w-md mx-auto transition-all duration-500 ${scrollY > 300 ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'}`}>
+                        <button onClick={handlePurchase} className="w-full bg-[#B41E34] text-white py-4 rounded-2xl font-bold text-lg shadow-2xl flex items-center justify-center gap-2 active:bg-[#8e1829]">
+                            <Icon name="shopping-cart" />
+                            가정의 달 특별 혜택가 구매
+                        </button>
+                    </div>
+
+                    {/* 1. Hero Section */}
+                    <section className="relative pt-16 pb-20 px-6 text-center bg-[#FBF9F4] overflow-hidden">
+                        <div className="fade-in">
+                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B41E34]/10 text-[#B41E34] text-[10px] font-bold tracking-widest mb-6 uppercase">
+                                <Icon name="award" size={14} /> Premium Quality
+                            </div>
+                            <h1 className="text-3xl font-black leading-tight mb-4">
+                                홍삼을 마셔도<br/>
+                                <span className="text-[#B41E34]">효과를 못 느끼셨나요?</span>
+                            </h1>
+                            <p className="text-slate-500 text-sm mb-10">
+                                한국인 4명 중 1명은 분해조차 못 하는<br/>
+                                <span className="text-slate-900 font-bold border-b-2 border-amber-400">사포닌의 숨겨진 진실</span>
+                            </p>
+                            <div className="relative inline-block">
+                                <img src="images/ck1.jpg" alt="Main" className="w-72 mx-auto rounded-3xl shadow-2xl border-4 border-white" />
+                                <div className="absolute -bottom-4 right-0 bg-white px-4 py-2 rounded-xl shadow-lg border border-slate-100">
+                                    <p className="text-[10px] text-slate-400 font-bold">흡수율 향상</p>
+                                    <p className="text-xl font-black text-[#B41E34]">최대 23배</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* 2. Problem Section */}
+                    <section className="py-20 px-6 bg-white">
+                        <div className="flex items-center gap-2 mb-4 text-[#B41E34]">
+                            <Icon name="alert-circle" />
+                            <span className="font-bold text-sm">Shocking Fact</span>
+                        </div>
+                        <h2 className="text-2xl font-black mb-6 leading-tight">
+                            미생물이 없으면 비싼 홍삼도<br/>그저 '쓴 물'일 뿐입니다.
+                        </h2>
+                        <img src="images/ck4.jpg" className="w-full rounded-2xl mb-6 shadow-md" alt="Problem" />
+                        <p className="text-slate-600 text-sm leading-relaxed">
+                            사포닌은 입자가 커서 장내 미생물이 분해해야만 흡수됩니다. 하지만 <strong>한국인의 25%는 이 미생물이 아예 없습니다.</strong>
+                        </p>
+                    </section>
+
+                    {/* 3. Solution (MEBT) */}
+                    <section className="py-20 px-6 bg-slate-50">
+                        <div className="text-center mb-10">
+                            <h2 className="text-2xl font-black mb-2">흡수의 과학, MEBT 공법</h2>
+                            <p className="text-slate-400 text-xs">장내 환경과 상관없이 즉시 흡수</p>
+                        </div>
+                        <img src="images/ck8.jpg" className="w-full rounded-2xl mb-6 shadow-lg" alt="Tech" />
+                        <img src="images/ck3.jpg" className="w-full rounded-2xl shadow-sm bg-white p-4" alt="Graph" />
+                    </section>
+
+                    {/* 4. USP (Data) */}
+                    <section className="py-20 px-6">
+                        <img src="images/ck5.jpg" className="w-full rounded-2xl mb-8" alt="Comparison" />
+                        <div className="grid grid-cols-2 gap-3">
+                            <div className="bg-slate-900 text-white p-5 rounded-2xl text-center">
+                                <span className="block text-[10px] opacity-60 mb-1 tracking-wider uppercase">Absorption Rate</span>
+                                <span className="text-2xl font-black text-amber-400">23배 ↑</span>
+                            </div>
+                            <div className="bg-slate-900 text-white p-5 rounded-2xl text-center">
+                                <span className="block text-[10px] opacity-60 mb-1 tracking-wider uppercase">Absorption Speed</span>
+                                <span className="text-2xl font-black text-amber-400">4배 FAST</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* 5. Production & Facility */}
+                    <section className="py-20 px-6 bg-slate-50">
+                        <h2 className="text-xl font-black mb-6 flex items-center gap-2">
+                            <Icon name="factory" className="text-[#B41E34]" />
+                            글로벌 수준의 생산 시설
+                        </h2>
+                        <img src="images/제너럴바이오.jpg" className="w-full rounded-2xl mb-6 shadow-md" alt="Facility" />
+                        <img src="images/ck6.jpg" className="w-full rounded-2xl mb-6 shadow-sm" alt="Certification" />
+                        <img src="images/ck13.jpg" className="w-full rounded-2xl" alt="Awards" />
+                    </section>
+
+                    {/* 6. Targeting & Guide */}
+                    <section className="py-20 px-6">
+                        <h2 className="text-center text-xl font-black mb-10">내 몸을 깨우는 프리미엄 활력</h2>
+                        <img src="images/ck12.jpg" className="w-full rounded-3xl mb-12 shadow-sm" alt="Targets" />
+                        <div className="bg-slate-900 rounded-3xl p-6 text-white text-center">
+                            <h3 className="font-bold mb-6 flex items-center justify-center gap-2">
+                                <Icon name="info" className="text-amber-400" /> 섭취 가이드
+                            </h3>
+                            <img src="images/ck11.jpg" className="w-full rounded-xl mb-4" alt="Guide" />
+                            <p className="text-[10px] text-slate-400">아침 공복에 드시면 가장 효과적입니다.</p>
+                        </div>
+                    </section>
+
+                    {/* 7. Safety & Patent */}
+                    <section className="py-20 px-6 bg-slate-50">
+                        <div className="space-y-6">
+                            <img src="images/ck10.jpg" className="w-full rounded-2xl bg-white p-4 shadow-sm" alt="No Additives" />
+                            <img src="images/ck7.jpg" className="w-full rounded-2xl border" alt="Patent" />
+                            <img src="images/ck9.jpg" className="w-full rounded-2xl shadow-sm" alt="Safe" />
+                        </div>
+                    </section>
+
+                    {/* 8. Final Offer */}
+                    <section className="py-24 px-6 bg-[#FBF9F4] text-center">
+                        <h2 className="text-[#B41E34] text-xs font-black tracking-widest mb-4">FAMILY MONTH SPECIAL</h2>
+                        <h3 className="text-3xl font-black mb-12 leading-tight">건강의 골든타임을<br/>선물하세요</h3>
+                        
+                        <div className="bg-white p-8 rounded-[2.5rem] shadow-2xl border-2 border-[#B41E34] relative">
+                            <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-[#B41E34] text-white px-8 py-2 rounded-full font-black text-xs">PREMIUM SET</div>
+                            <img src="images/ck1.jpg" className="w-48 mx-auto mb-6 rounded-2xl" alt="Final" />
+                            <h4 className="text-lg font-black mb-1">씨케이 밸런스 파워</h4>
+                            <p className="text-slate-400 text-[10px] mb-8 italic">최종 대사산물 컴파운드 K 고농축 솔루션</p>
+                            
+                            <div className="mb-8">
+                                <p className="text-slate-300 line-through text-sm">582,000원</p>
+                                <p className="text-3xl font-black text-[#B41E34]">특별 할인가 문의</p>
+                            </div>
+
+                            <button onClick={handlePurchase} className="w-full bg-slate-900 text-white py-5 rounded-2xl font-black text-lg active:bg-black">
+                                지금 바로 구매하기
+                            </button>
+                        </div>
+                    </section>
+
+                    {/* 9. Policy & FAQ Section */}
+                    <section className="py-16 px-6 pb-40">
+                        <div className="flex items-center gap-2 mb-6">
+                            <Icon name="clipboard-list" className="text-[#B41E34]" />
+                            <h4 className="font-black text-lg">고객 지원 센터</h4>
+                        </div>
+
+                        {/* Info Buttons */}
+                        <div className="space-y-3 mb-10">
+                            {[
+                                { id: 'details', label: '제품 상세 정보', icon: 'info', img: 'images/제품상세보기.jpg' },
+                                { id: 'shipping', label: '배송/교환/반품 안내', icon: 'truck', img: 'images/배송교환반품.jpg' }
+                            ].map((btn) => (
+                                <div key={btn.id} className="border border-slate-200 rounded-2xl overflow-hidden">
+                                    <button 
+                                        onClick={() => setInfoTab(infoTab === btn.id ? null : btn.id)}
+                                        className={`w-full flex items-center justify-between p-4 font-bold text-sm ${infoTab === btn.id ? 'bg-slate-900 text-white' : 'bg-white'}`}
+                                    >
+                                        <div className="flex items-center gap-3">
+                                            <Icon name={btn.icon} size={18} className="text-[#B41E34]" />
+                                            <span>{btn.label}</span>
+                                        </div>
+                                        <Icon name={infoTab === btn.id ? 'chevron-up' : 'chevron-down'} size={16} />
+                                    </button>
+                                    {infoTab === btn.id && (
+                                        <div className="bg-slate-50 p-2 animate-in fade-in duration-300">
+                                            <img src={btn.img} className="w-full rounded-xl" alt={btn.label} />
+                                        </div>
+                                    )}
+                                </div>
+                            ))}
+                        </div>
+
+                        {/* FAQ Visual & Accordion */}
+                        <div className="rounded-2xl overflow-hidden shadow-md mb-6 border">
+                            <div className="bg-[#B41E34] py-2 text-white text-[9px] font-bold text-center">OFFICIAL FAQ DATA</div>
+                            <img src="images/FAQ.jpg" alt="FAQ" className="w-full" />
+                        </div>
+
+                        <div className="space-y-2">
+                            {faqItems.map((item, i) => (
+                                <div key={i} className="border-b border-slate-100">
+                                    <button 
+                                        onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                                        className="w-full py-4 text-left font-bold text-xs flex justify-between items-center"
+                                    >
+                                        <span className="pr-4 leading-tight">{item.q}</span>
+                                        <Icon name={openFaq === i ? 'chevron-up' : 'chevron-down'} size={14} className="text-slate-300" />
+                                    </button>
+                                    {openFaq === i && (
+                                        <div className="pb-4 text-slate-500 text-[11px] leading-relaxed flex gap-2">
+                                            <span className="text-[#B41E34] font-black">A.</span>
+                                            <span>{item.a}</span>
+                                        </div>
+                                    )}
+                                </div>
+                            ))}
+                        </div>
+                    </section>
+
+                    {/* Footer */}
+                    <footer className="bg-slate-900 text-slate-600 py-16 px-8 text-center text-[9px]">
+                        <p className="mb-2">제품명: 씨케이 밸런스 파워 | 제조원: 제너럴바이오(주)</p>
+                        <p className="mb-6 font-bold text-slate-500 underline">본 제품은 질병의 예방 및 치료를 위한 의약품이 아닙니다.</p>
+                        <p>© 2024 GCOOP. All rights reserved.</p>
+                    </footer>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
